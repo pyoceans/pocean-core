@@ -115,9 +115,10 @@ class RaggedTimeseriesProfile(CFDataset):
             attributes = dict_update(nc.nc_attributes(axes, daxes), kwargs.pop("attributes", {}))
 
             for i, (sname, srg) in enumerate(station_groups):
-                station[i] = sname
-                latitude[i] = df[axes.y][df[axes.station] == sname].dropna().iloc[0]
-                longitude[i] = df[axes.x][df[axes.station] == sname].dropna().iloc[0]
+                station_index = i if station_dimensions else ()
+                station[station_index] = sname
+                latitude[station_index] = df[axes.y][df[axes.station] == sname].dropna().iloc[0]
+                longitude[station_index] = df[axes.x][df[axes.station] == sname].dropna().iloc[0]
 
             for j, (pname, pfg) in enumerate(profile_groups):
                 profile[j] = pname

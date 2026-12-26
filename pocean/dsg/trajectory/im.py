@@ -198,7 +198,7 @@ class IncompleteMultidimensionalTrajectory(CFDataset):
                     )
 
             for i, (uid, gdf) in enumerate(trajectory_group):
-                trajectory[i] = uid
+                trajectory[i if trajectory.ndim else ()] = uid
 
                 times = get_ncdata_from_series(gdf[axes.t], time).astype("f8")
                 time[ts(i, times.size)] = times

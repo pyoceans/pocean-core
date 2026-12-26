@@ -104,12 +104,12 @@ class OrthogonalMultidimensionalTimeseriesProfile(CFDataset):
             station = nc.createVariable(axes.station, get_dtype(unique_s), station_dimensions)
             latitude = nc.createVariable(axes.y, get_dtype(df[axes.y]), station_dimensions)
             longitude = nc.createVariable(axes.x, get_dtype(df[axes.x]), station_dimensions)
-            # Assign over loop because VLEN variables (strings) have to be assigned by integer index
-            # and we need to find the lat/lon based on station index
+            # Match each station to its latitude and longitude.
             for si, st in enumerate(unique_s):
-                station[si] = st
-                latitude[si] = df[axes.y][all_stations == st].dropna().iloc[0]
-                longitude[si] = df[axes.x][all_stations == st].dropna().iloc[0]
+                station_index = si if station_dimensions else ()
+                station[station_index] = st
+                latitude[station_index] = df[axes.y][all_stations == st].dropna().iloc[0]
+                longitude[station_index] = df[axes.x][all_stations == st].dropna().iloc[0]
 
             # Metadata variables
             nc.createVariable("crs", "i4")

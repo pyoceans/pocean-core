@@ -156,13 +156,14 @@ class OrthogonalMultidimensionalTimeseries(CFDataset):
                     )
 
             for i, (uid, sdf) in enumerate(station_group):
-                station[i] = uid
-                latitude[i] = sdf[axes.y].iloc[0]
-                longitude[i] = sdf[axes.x].iloc[0]
+                station_index = i if station_dimensions else ()
+                station[station_index] = uid
+                latitude[station_index] = sdf[axes.y].iloc[0]
+                longitude[station_index] = sdf[axes.x].iloc[0]
 
                 if has_z is True:
                     # TODO: write a test for a Z with a _FillValue
-                    z[i] = sdf[axes.z].iloc[0]
+                    z[station_index] = sdf[axes.z].iloc[0]
 
                 for c in data_columns:
                     # Create variable if it doesn't exist
