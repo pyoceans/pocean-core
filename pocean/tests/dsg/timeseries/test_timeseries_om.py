@@ -104,6 +104,10 @@ class TestOrthogonalMultidimensionalTimeseries(unittest.TestCase):
                 df, single_tmp, reduce_dims=True
             ) as result_ncd:
                 assert "station" not in result_ncd.dimensions
+                for name in ("station", "x", "y", "z"):
+                    variable = result_ncd.variables[name]
+                    assert variable.ndim == 0
+                    assert variable[()] == df[name].iloc[0]
                 assert np.ma.allclose(result_ncd.variables["pH"][:].flatten(), self.ph)
         test_is_mine(OrthogonalMultidimensionalTimeseries, single_tmp)  # Try to load it again
         os.close(fid)

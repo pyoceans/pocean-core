@@ -200,7 +200,7 @@ class TestNormalizeArray(unittest.TestCase):
                     if v.dimensions:
                         v[:] = nc4.stringtoarr(thestr, dimsize)
                     else:
-                        v[0] = thestr
+                        v[()] = thestr
 
             # Array of str
             ncd.createVariable("many_str", str, ("n",))
